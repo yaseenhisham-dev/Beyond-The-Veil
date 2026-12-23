@@ -47,10 +47,10 @@ def hero_response( speaker, choice1 , choice2 , choice3 ):
                                 return 
      
                            else :
-                                print(f"{speaker}: That doesn’t make much sense, traveller. Pick your words carefully.")
+                                print(f"{speaker}: That doesn’t make much sense. Pick your words .")
                                 
                       except ValueError :
-                           print(f"{speaker}: That doesn’t make much sense, traveller. Pick your words carefully.")
+                           print(f"{speaker}: That doesn’t make much sense. Pick your words .")
                            
 
 def game_characters_response( speaker , response1 , response2 , response3):
@@ -79,7 +79,7 @@ def starting_menu():
                         user_input = int(input(""))
                         if  user_input == 1:
                              type_story_text("Starting your Adventure...")
-                             introduction()
+                             act1()
                         elif user_input == 2:
                              type_story_text("Leaving..")
                              sys.exit()
@@ -88,8 +88,58 @@ def starting_menu():
 
                     except  ValueError:
                         print(f"{hero_name} , Please enter 1 or 2")
+
+
+
+
+def act1():
+      print("                               Act 1                                        ")
+      type_story_text("An Ordinary Day\n")
+      time.sleep(5)
+      type_story_text("The sun is slowly setting beyond the hills. Having had a hard day, you arrive home to Elena. At last, everything seems to be alright.\n")
+      time.sleep(2)
+      type_story_text("You sit beside Elena near the fireplace. She's been unusually quiet, turning a small flower between her fingers. There's something in her stillness that feels different")
+      time.sleep(1)
+      dialogue("Elena" , "Do you ever have days when you don't really feel like doing anything?")
+      hero_response("Elena" , "Everyone has days like that." , "Is something bothering you?" , "You've been rather quiet lately.")
+      dialogue("Elena" , "I suppose. It's just... lately, everything feels a little harder than it should. Even the things I usually enjoy.")
+      type_story_text("She looks down at the flower in her hands. It's as if she's studying it intently, searching for something in its petals.")
+      time.sleep(1)
+      dialogue("Elena" , "I used to love walking through the village in the morning. Now, some days, I can barely find the motivation to leave the house.")
+      hero_response()
+      dialogue("Elena" , " You know, I've been thinking about something today.")
+      hero_response("Elena" , "What's it?" , "Should I be worried?" , "You always have something on your mind")
+      dialogue("Elena" , "Not a bad thing, I assure you. I was just thinking how things could be like a year from now.")
+      hero_response("Elena" , "Hopefully, we'll be somewhere better." , "I haven't really thought that far ahead." , "As long as we are together, I don't care.")
+      dialogue("Elena" , "I suppose none of us really knows what the future holds. I just hope things don't change too much")
+      time.sleep(1)
+      type_story_text("She stops for a moment, gazing at the window\n")
+      time.sleep(1)
+      dialogue("Elena" , "Sometimes I wish things could stay just like this. No worries, no troubles. Just the two of us.")
+      hero_response("Elena" , " We have enough time ahead of us." , "What made you think that?" , "Don't tell me you're getting sentimental")
+      dialogue("Elena" , "Look, I don't know. I've just been thinking about what comes next, you know? Things change so fast. It's mad, really.")
+      dialogue("Elena" , "Anyway, it's late now. We should probably sleep")
+      hero_response("Elena" , "Yeah. Long day, that's for sure." , "Can we stay up just a bit longer?" , "Night , Elena")
+      game_characters_response("Elena" , "Tell me about it. Let's get some rest then." , "Fine. A little longer. Don't come complaining to me when you're shattered tomorrow though." , "Night. Rest well.")
+      type_story_text("""You both head off to bed. The fire starts dying down, bit by bit. Quiet settles over the house, thick and heavy. It's not long before you're out cold, sleeping deeply.""")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                
-def introduction():
+def the_forgotten_village():
             global hero_name , hero_response_
             type_story_text('''As you enter the Village you will notice some of the locals stopping to look at you. One of the older members of the village will come up to you and look at you inquisitively.
 ''')
