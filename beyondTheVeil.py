@@ -19,7 +19,7 @@ def type_story_text(text):
 
 def dialogue( person , dialogue_text):
      print(f"{person} : " , end="")
-     type_story_text(dialogue_text)
+     type_story_text(dialogue_text + "\n")
      time.sleep(1)
 
 def hero_response( speaker, choice1 , choice2 , choice3 ):
@@ -272,39 +272,196 @@ def fading_memory1():
 
 
 def act2():
-      global hero_name
-      print("                               Act 2                                        ")
-      type_story_text("The Visitor\n")
-      time.sleep(5)
-      type_story_text("Black.\n")
-      type_story_text("The birdsong fades out. The warmth of the memory drains away, leaving a heavy, ringing silence\n")
-      type_story_text("Then a sound cuts through it\n")
-      type_story_text("KNOCK. KNOCK. KNOCK.\n")
-      type_story_text("Your eyes blink open.\n")
-      type_story_text("At first, you are confused. But then you recognise your surroundings , it is your kitchen and a drawer has come loose from its place. Knives and forks lie on the floor.\n")
-      type_story_text("Your head aches. What has happened?\n")
-      dialogue(f"{hero_name}" , "Where…?")
-      type_story_text("Another knock shakes the front door\n")
-      dialogue("Unknown voice" , "Anyone in there?")
-      type_story_text("You grab the edge of the counter and haul yourself up. Whoever’s out there isn't leaving\n")
-      dialogue("Unknown voice" , "I know you're awake. I saw the light.")
-      type_story_text("You drag yourself to the door and pull it open.\n")
-      type_story_text("An old woman is standing on the step. Long cloak, frayed at the hem. A gnarled wooden staff in one hand.\n")
-      type_story_text("Her eyes flick past your shoulder, scanning the room, before landing squarely on your face.\n")
-      dialogue("Old Woman" , "Good. You're up.")
-      type_story_text("Your Response\n")
-      hero_response("Old Woman" , "Who are you?" , "What do you want?" , "Are you the one who attacked me?")
-      game_characters_response("Old Woman" , "Somebody who knows a hell of a lot more about what just happened here than you do. Guessing you've got plenty of questions" , "Same thing I could ask about the state you're in. Looks like you had a rough night—though I suppose that's not really the point right now." , "No, boy. If I wanted you dead, I wouldn't have waited for you to wake up. Whatever came in here last night wanted something a lot more important than your life.")
-      type_story_text("She cranes her neck, peering deeper into the dark house.\n")
-      dialogue("Old Woman" , "Can I come in? I'm guessing you have a lot of questions.")
-      type_story_text("Your Response\n")
-      hero_response("Old Woman" , "Fine. Come in." , "I don't even know you. Why should I trust you?" , "Just spit it out.")
-      game_characters_response("Old Woman" , "Appreciate it. I won't stay longer than I have to." , "Smart. You shouldn't trust strangers. Still, I think you'll find we want the same thing." , "Straight to business, then. Fair enough.")
-      type_story_text("She steps inside and takes a slow look around.\n")
-      type_story_text("Her gaze stops on the wrecked kitchen.\n")
-      dialogue("Old Woman" , "So it happened here.")
-      dialogue(hero_name , "What happened?")
-      dialogue("Old Woman" , "Tell me what you remember first")
+    global hero_name
+
+    print("                               Act 2                                        ")
+    type_story_text("The Visitor\n")
+    time.sleep(5)
+
+    type_story_text("Black.\n")
+    type_story_text("The birdsong fades. The warmth of the memory slowly disappears, leaving nothing but a heavy silence.\n")
+    type_story_text("Then, a sound breaks through it.\n")
+    type_story_text("KNOCK. KNOCK. KNOCK.\n")
+
+    type_story_text("Your eyes slowly open.\n")
+    type_story_text("For a moment, you struggle to understand where you are. Then you recognise the kitchen. A drawer has been pulled loose, and knives and forks are scattered across the floor.\n")
+    type_story_text("Your head aches. You try to remember what happened.\n")
+
+    dialogue(hero_name, "Where... am I?")
+
+    type_story_text("Another knock comes from the front door.\n")
+    dialogue("Unknown Voice", "Anyone in there?")
+
+    type_story_text("You grab the edge of the counter and slowly pull yourself to your feet.\n")
+    dialogue("Unknown Voice", "I know you're in there. I saw the light.")
+
+    type_story_text("You make your way to the front door and pull it open.\n")
+    type_story_text("An old woman stands on the doorstep, dressed in a long cloak, frayed at the edges. She holds a wooden staff in one hand.\n")
+    type_story_text("Her eyes move past you, taking in the room behind you before settling on your face.\n")
+
+    dialogue("Old Woman", "Good. You're awake.")
+
+    hero_response(
+        "Old Woman",
+        "Who are you?",
+        "What do you want?",
+        "Are you the one who attacked me?"
+    )
+
+    game_characters_response(
+        "Old Woman",
+        "Someone who knows a good deal more about what happened here than you do. And I'm guessing you've got questions.",
+        "Straight to the point, aren't you? Let's just say I have something you need to hear.",
+        "No, boy. If I'd come here to hurt you, I wouldn't be standing at your doorstep waiting for you to wake up."
+    )
+
+    type_story_text("She glances past you into the house, then looks back at you.\n")
+
+    dialogue("Old Woman", "Mind if I come in? I doubt we'll get very far talking out here.")
+
+    hero_response(
+        "Old Woman",
+        "Fine. Come in.",
+        "I don't even know you. Why should I trust you?",
+        "Just tell me what you want."
+    )
+
+    game_characters_response(
+        "Old Woman",
+        "Thank you. I won't keep you any longer than I have to.",
+        "You shouldn't trust strangers. Not without a good reason. But I think you'll find we have something in common.",
+        "Fair enough. I've never been one for long introductions anyway."
+    )
+
+    type_story_text("She steps inside, taking a slow look around the room.\n")
+    type_story_text("Her eyes briefly settle on the fireplace, then move across the familiar furniture. For a moment, there's something almost sad in her expression. She quickly looks away.\n")
+    type_story_text("Her attention eventually returns to the mess in the kitchen.\n")
+
+    dialogue("Old Woman", "So... it happened here.")
+
+    dialogue(hero_name, "What happened?")
+
+    dialogue("Old Woman", "Before I explain anything, tell me what you remember.")
+
+    type_story_text("...\n")
+
+    # Scene 2
+
+    type_story_text("She pulls a chair closer to the hearth and sits down, resting both hands on the top of her staff.\n")
+
+    dialogue("Old Woman", "Start from the beginning. What happened last night?")
+
+    hero_response(
+        "Old Woman",
+        "I woke up and Elena was gone.",
+        "I heard a noise downstairs and came to check.",
+        "Someone attacked me in the kitchen."
+    )
+
+    game_characters_response(
+        "Old Woman",
+        "And you went looking for her?",
+        "So the noise brought you downstairs. Go on.",
+        "I see. Did you get a good look at whoever it was?"
+    )
+
+    type_story_text("She listens without interrupting, her expression growing more serious with every word.\n")
+
+    dialogue("Old Woman", "Just before you were knocked out, did you notice anything? Anyone at all?")
+
+    hero_response(
+        "Old Woman",
+        "No. I was hit before I could even turn around.",
+        "I think I saw someone outside the house.",
+        "Something felt wrong. I can't explain it, but the house didn't feel the same."
+    )
+
+    game_characters_response(
+        "Old Woman",
+        "I see. Then whoever was here made sure you wouldn't get a proper look.",
+        "Someone outside? Are you certain? Did you recognise them?",
+        "Sometimes you notice things before you understand what they mean."
+    )
+
+    type_story_text("She falls quiet for a moment. Her fingers tighten slightly around her staff.\n")
+
+    dialogue("Old Woman", "I was afraid of that.")
+
+    type_story_text("She glances towards the front door, then turns her attention back to you.\n")
+
+    dialogue(hero_name, "Afraid of what? And who are you, anyway?")
+
+    type_story_text("The old woman takes a breath before answering.\n")
+
+    dialogue("Old Woman", "I've spent most of my life looking into things people would rather pretend don't exist. Places where the ordinary rules of the world don't quite apply.")
+
+    dialogue("Old Woman", "And sometimes, those places find a way into ours.")
+
+    dialogue(hero_name, "You're not making any sense.")
+
+    dialogue("Old Woman", "I'm talking about the Veil.")
+
+    time.sleep(3)
+
+    type_story_text("She reaches inside her cloak and takes out a small, worn object. It looks like a piece of dark stone, with strange symbols carved into its surface.\n")
+
+    dialogue("Old Woman", "There's a boundary between our world and another. Most people live their entire lives without ever knowing it's there.")
+
+    dialogue("Old Woman", "We call it the Veil.")
+
+    dialogue(hero_name, "Another world?")
+
+    dialogue("Old Woman", "A world hidden from ordinary eyes. It has its own history, its own people... and dangers you won't find here.")
+
+    type_story_text("She places the stone on the table between you.\n")
+
+    dialogue("Old Woman", "The Veil isn't exactly a wall. Think of it as a boundary between two realms that were never meant to meet.")
+
+    dialogue(hero_name, "Have you ever crossed it?")
+
+    dialogue("Old Woman", "Once. A long time ago.")
+
+    dialogue(hero_name, "Then you know what's on the other side?")
+
+    dialogue("Old Woman", "I know enough to tell you that going there unprepared would be a terrible mistake.")
+
+    type_story_text("She looks at you for a moment, as if making sure you're listening.\n")
+
+    dialogue("Old Woman", "And I would strongly advise against rushing into something you don't understand.")
+
+    hero_response(
+        "Old Woman",
+        "But what does Elena have to do with all this?",
+        "You expect me to believe there's another world?",
+        "What reason have I got to believe any of this?"
+    )
+
+    game_characters_response(
+        "Old Woman",
+        "Because I believe that's where you'll find her.",
+        "Believe what you like. I wouldn't expect you to accept something like this without question.",
+        "None, not yet. But I intend to give you a reason."
+    )
+
+    type_story_text("She looks down at the stone on the table, turning it slightly beneath her fingers.\n")
+
+    dialogue("Old Woman", "The signs are all here. The strange changes in the air, the silence... and the traces left behind when something crosses the Veil.")
+
+    type_story_text("She pauses, her eyes returning to you.\n")
+
+    dialogue("Old Woman", "I believe Elena crossed over.")
+
+    dialogue(hero_name, "Then tell me how to get there.")
+
+    type_story_text("For a moment, the old woman says nothing. Her expression softens, almost as if she expected those exact words.\n")
+
+    dialogue("Old Woman", "I thought you'd say that.")
+
+    dialogue(hero_name, "What does that mean?")
+
+    dialogue("Old Woman", "It means we have a great deal to discuss. And before you even think about crossing that boundary, there are things you need to learn.")
+
+    dialogue("Old Woman", "If you want any chance of finding Elena, you'll have to listen carefully. And, for once, try not to rush ahead.")
 
 
 
